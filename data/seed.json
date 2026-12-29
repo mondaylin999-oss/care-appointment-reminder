@@ -1,0 +1,63 @@
+{
+  "clinic": "Neighbourhood Care Clinic",
+  "desk": "Front desk demo",
+  "today": "2026-12-29",
+  "patients": [
+    { "id": "p-meera", "name": "Meera Shah", "age": 68, "caregiver": "Rohit Shah", "phone": "90000 11111" },
+    { "id": "p-imran", "name": "Imran Qureshi", "age": 45, "caregiver": "Self", "phone": "90000 22222" },
+    { "id": "p-leela", "name": "Leela Nair", "age": 72, "caregiver": "Anu Nair", "phone": "90000 33333" },
+    { "id": "p-dev", "name": "Dev Patel", "age": 31, "caregiver": "Self", "phone": "90000 44444" }
+  ],
+  "appointments": [
+    {
+      "id": "a1",
+      "patientId": "p-meera",
+      "date": "2026-12-29",
+      "time": "10:30",
+      "clinician": "Dr. Rao",
+      "reason": "Blood pressure review",
+      "reminderStatus": "due",
+      "visitStatus": "scheduled"
+    },
+    {
+      "id": "a2",
+      "patientId": "p-imran",
+      "date": "2026-12-29",
+      "time": "12:00",
+      "clinician": "Dr. Sen",
+      "reason": "Follow-up after fever",
+      "reminderStatus": "sent",
+      "visitStatus": "confirmed"
+    },
+    {
+      "id": "a3",
+      "patientId": "p-leela",
+      "date": "2026-12-29",
+      "time": "16:15",
+      "clinician": "Dr. Rao",
+      "reason": "Diabetes check",
+      "reminderStatus": "due",
+      "visitStatus": "scheduled"
+    },
+    {
+      "id": "a4",
+      "patientId": "p-dev",
+      "date": "2026-12-30",
+      "time": "09:45",
+      "clinician": "Dr. Kapoor",
+      "reason": "Physio intake",
+      "reminderStatus": "scheduled",
+      "visitStatus": "scheduled"
+    },
+    {
+      "id": "a5",
+      "patientId": "p-meera",
+      "date": "2026-12-28",
+      "time": "11:00",
+      "clinician": "Dr. Sen",
+      "reason": "Lab report review",
+      "reminderStatus": "sent",
+      "visitStatus": "missed"
+    }
+  ]
+}
