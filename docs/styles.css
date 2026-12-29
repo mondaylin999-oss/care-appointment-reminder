@@ -1,0 +1,98 @@
+:root {
+  --ink: #17324d;
+  --muted: #5d7388;
+  --bg: #eef5fb;
+  --card: #ffffff;
+  --line: #d3e2ef;
+  --blue: #1d5f99;
+  --due: #b54708;
+  --ok: #027a48;
+  --missed: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+.hero, .panel, .banner {
+  width: min(980px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero { padding: 28px 0 8px; }
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--blue);
+}
+h1 { margin: 6px 0; }
+.lede, .meta { color: var(--muted); }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.stat, .panel, .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.stat { padding: 12px; }
+.stat strong { display: block; font-size: 24px; }
+.panel { padding: 16px; margin: 14px auto; }
+.panel-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.list { display: grid; gap: 10px; }
+.card { padding: 12px; display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; align-items: center; }
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: white;
+  margin-right: 4px;
+}
+.badge.due { background: var(--due); }
+.badge.sent, .badge.confirmed, .badge.scheduled { background: var(--blue); }
+.badge.missed { background: var(--missed); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+button, input, select { font: inherit; }
+button {
+  border: 0;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+button.ghost, button.secondary {
+  background: white;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+}
+.banner {
+  background: #fff4e5;
+  border: 1px solid #f0c48a;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.add-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.add-form .wide { grid-column: 1 / -2; }
+input, select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+@media (max-width: 760px) {
+  .summary, .add-form, .card { grid-template-columns: 1fr; }
+  .add-form .wide { grid-column: auto; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Care Appointment Reminder</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <p class="eyebrow">CUREX 2k27 prototype</p>
+      <h1>Care Appointment Reminder</h1>
+      <p id="clinic-meta" class="lede">Loading the clinic board…</p>
+      <div id="summary" class="summary"></div>
+    </header>
+
+    <p id="banner" class="banner" hidden></p>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Today’s visits</h2>
+        <button type="button" id="reset-btn" class="ghost">Reset demo data</button>
+      </div>
+      <div id="today-list" class="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>All appointments</h2>
+      <div id="all-list" class="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Add an appointment</h2>
+      <form id="add-form" class="add-form">
+        <label>Patient
+          <select id="patient-id" required></select>
+        </label>
+        <label>Date
+          <input id="appt-date" type="date" required value="2026-12-29" />
+        </label>
+        <label>Time
+          <input id="appt-time" type="time" required value="15:00" />
+        </label>
+        <label>Clinician
+          <input id="appt-clinician" required maxlength="40" value="Dr. Rao" />
+        </label>
+        <label class="wide">Reason
+          <input id="appt-reason" required maxlength="60" placeholder="Follow-up visit" />
+        </label>
+        <button type="submit">Add appointment</button>
+      </form>
+    </section>
+
+    <script src="./static-api.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
