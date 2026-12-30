@@ -12,20 +12,25 @@ function card(appointment, withActions) {
     ? `<div class="actions">
         <button type="button" data-remind="${appointment.id}">Mark reminder sent</button>
         <button type="button" class="secondary" data-confirm="${appointment.id}">Confirm visit</button>
-        <button type="button" class="ghost" data-missed="${appointment.id}">Mark missed</button>
+        <button type="button" class="danger" data-missed="${appointment.id}">Mark missed</button>
       </div>`
-    : `<span class="meta">${appointment.visitStatus}</span>`;
+    : `<span class="meta status-text">${appointment.visitStatus}</span>`;
   return `
-    <article class="card" data-appt="${appointment.id}">
-      <div>
+    <article class="card visit-${appointment.visitStatus}" data-appt="${appointment.id}">
+      <div class="card-time">
         <strong>${appointment.time}</strong>
         <div class="meta">${appointment.date}</div>
       </div>
-      <div>
-        <strong>${appointment.patientName}</strong> · ${appointment.reason}
+      <div class="card-body">
+        <div class="card-title">
+          <strong>${appointment.patientName}</strong>
+          <span class="reason">${appointment.reason}</span>
+        </div>
         <div class="meta">${appointment.clinician} · caregiver ${appointment.caregiver}</div>
-        <span class="badge ${appointment.reminderStatus}">reminder ${appointment.reminderStatus}</span>
-        <span class="badge ${appointment.visitStatus}">${appointment.visitStatus}</span>
+        <div class="badges">
+          <span class="badge ${appointment.reminderStatus}">reminder ${appointment.reminderStatus}</span>
+          <span class="badge ${appointment.visitStatus}">${appointment.visitStatus}</span>
+        </div>
       </div>
       ${actions}
     </article>
@@ -33,14 +38,19 @@ function card(appointment, withActions) {
 }
 
 function render() {
-  document.getElementById("clinic-meta").textContent =
-    `${home.clinic} · ${home.desk} · ${home.today}`;
+  const clinicMeta = document.getElementById("clinic-meta");
+  clinicMeta.replaceChildren();
+  clinicMeta.append(`${home.clinic} · ${home.desk} · `);
+  const todayStamp = document.createElement("span");
+  todayStamp.className = "nowrap";
+  todayStamp.textContent = home.today;
+  clinicMeta.append(todayStamp);
   const summary = home.summary;
   document.getElementById("summary").innerHTML = `
-    <div class="stat"><strong>${summary.todayCount}</strong><span>Visits today</span></div>
-    <div class="stat"><strong>${summary.remindersDue}</strong><span>Reminders due</span></div>
-    <div class="stat"><strong>${summary.confirmed}</strong><span>Confirmed today</span></div>
-    <div class="stat"><strong>${summary.missed}</strong><span>Missed visits</span></div>
+    <div class="stat stat-today"><strong>${summary.todayCount}</strong><span>Visits today</span></div>
+    <div class="stat stat-due"><strong>${summary.remindersDue}</strong><span>Reminders due</span></div>
+    <div class="stat stat-confirmed"><strong>${summary.confirmed}</strong><span>Confirmed today</span></div>
+    <div class="stat stat-missed"><strong>${summary.missed}</strong><span>Missed visits</span></div>
   `;
   document.getElementById("today-list").innerHTML = home.todayAppointments
     .map((item) => card(item, true))
