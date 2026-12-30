@@ -38,8 +38,13 @@ function card(appointment, withActions) {
 }
 
 function render() {
-  document.getElementById("clinic-meta").textContent =
-    `${home.clinic} · ${home.desk} · ${home.today}`;
+  const clinicMeta = document.getElementById("clinic-meta");
+  clinicMeta.replaceChildren();
+  clinicMeta.append(`${home.clinic} · ${home.desk} · `);
+  const todayStamp = document.createElement("span");
+  todayStamp.className = "nowrap";
+  todayStamp.textContent = home.today;
+  clinicMeta.append(todayStamp);
   const summary = home.summary;
   document.getElementById("summary").innerHTML = `
     <div class="stat stat-today"><strong>${summary.todayCount}</strong><span>Visits today</span></div>

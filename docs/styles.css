@@ -137,6 +137,8 @@ h2 {
   line-height: 1.45;
 }
 
+.nowrap { white-space: nowrap; }
+
 .panel-note {
   margin: 6px 0 0;
   font-size: 14px;
