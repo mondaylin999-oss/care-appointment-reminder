@@ -279,10 +279,10 @@ h2 {
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
-  max-width: 280px;
+  min-width: 168px;
 }
 
 .status-text {
@@ -390,7 +390,10 @@ input, select {
 @media (max-width: 720px) {
   .page { width: min(1120px, calc(100% - 20px)); }
 
-  .summary,
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .add-form,
   .card {
     grid-template-columns: 1fr;
@@ -405,8 +408,7 @@ input, select {
   }
 
   .actions {
-    max-width: none;
-    justify-content: stretch;
+    min-width: 0;
   }
 
   .actions button,
